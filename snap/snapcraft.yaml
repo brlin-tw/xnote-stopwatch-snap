@@ -1,5 +1,5 @@
 name: xnote-stopwatch
-base: core22
+base: core24
 version: '1.68'
 title: XNote Stopwatch (UNOFFICIAL)
 summary: A multifunctional digital stopwatch/countdown timer/clock software
@@ -52,8 +52,10 @@ description: |
 icon: snap/gui/logo.gif.upscaled.256px.png
 grade: stable
 confinement: strict
-architectures:
-  - build-on: amd64
+platforms:
+  amd64:
+assumes:
+  - snapd2.62
 license: Proprietary
 
 parts:
@@ -61,13 +63,8 @@ parts:
   # initializes and configures Wine and installs the Windows application.
   sommelier:
     plugin: make
-    source: https://github.com/snapcrafters/sommelier-core.git
-    # WORKAROUND: The 1.0 branch isn't buildable on core22
-    # https://github.com/snapcrafters/sommelier-core/issues/48
-    source-branch: master
-    build-packages:
-      - libc6-dev-i386
-      - gcc-multilib
+    source: https://github.com/mmtrt/sommelier-core.git
+    source-branch: core24
     stage-packages:
       - xdg-user-dirs
 
@@ -104,9 +101,14 @@ apps:
       - bin/xnote-stopwatch-launch
     environment:
       WINEDLLOVERRIDES: "$WINEDLLOVERRIDES;mscoree,mshtml="    # Prevent pop-ups about Wine Mono and Wine Gecko
-      SOMMELIER_STRICT: "1"                                    # Make Sommelier exit when unset variable is used. (useful to find bugs in sommelier)
+
+      # DISABLED: Workaround "bin/sommelier: line 434: ARCH: unbound variable" error
+      #SOMMELIER_STRICT: "1"                                    # Make Sommelier exit when unset variable is used. (useful to find bugs in sommelier)
+      
       RUN_EXE: '${SNAP_USER_COMMON}/xnsw.exe'
     plugs:
+      - shmem
+
       # Regular file access
       - home
       - removable-media
@@ -137,6 +139,8 @@ apps:
       - gnome
     command: bin/sommelier
     plugs:
+      - shmem
+
       # Graphical resources access
       - desktop
       - desktop-legacy
@@ -171,12 +175,16 @@ apps:
       - network-bind
 
 plugs:
+  shmem:
+    interface: shared-memory
+    private: true
+
   # WINE runtime
-  wine-runtime-c22:
+  wine-runtime-c24:
     interface: content
     target: $SNAP/wine-runtime
-    default-provider: wine-platform-runtime-core22
-  wine-9-stable:
+    default-provider: wine-platform-runtime-core24
+  wine-base-stable:
     interface: content
     target: $SNAP/wine-platform
-    default-provider: wine-platform-9-stable-core22
+    default-provider: wine-platform
