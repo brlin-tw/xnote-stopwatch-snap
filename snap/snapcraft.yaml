@@ -49,7 +49,7 @@ description: |
   * Upstream: http://www.xnotestopwatch.com/
   * Packaging source: https://github.com/brlin-tw/xnote-stopwatch-snap
 
-icon: snap/gui/logo.gif.64px.png
+icon: snap/gui/logo.gif.upscaled.256px.png
 grade: stable
 confinement: strict
 architectures:
