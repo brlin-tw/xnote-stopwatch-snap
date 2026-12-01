@@ -55,6 +55,10 @@ confinement: strict
 architectures:
   - build-on: amd64
 license: Proprietary
+website: https://github.com/brlin-tw/xnote-stopwatch-snap
+source-code: https://github.com/brlin-tw/xnote-stopwatch-snap
+issues: https://github.com/brlin-tw/xnote-stopwatch-snap/issues
+contact: https://github.com/brlin-tw/xnote-stopwatch-snap/issues
 
 parts:
   # The sommelier script helps you snap Windows applications using Wine. It
