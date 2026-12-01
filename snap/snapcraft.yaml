@@ -55,6 +55,7 @@ confinement: strict
 platforms:
   amd64:
 assumes:
+  # Required by the shmem interface, which is in turn required by Wine
   - snapd2.62
 license: Proprietary
 
@@ -109,6 +110,7 @@ apps:
       
       RUN_EXE: '${SNAP_USER_COMMON}/xnsw.exe'
     plugs:
+      # Required by Wine
       - shmem
 
       # Regular file access
