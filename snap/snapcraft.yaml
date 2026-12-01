@@ -100,10 +100,12 @@ apps:
     command-chain:
       - bin/xnote-stopwatch-launch
     environment:
-      WINEDLLOVERRIDES: "$WINEDLLOVERRIDES;mscoree,mshtml="    # Prevent pop-ups about Wine Mono and Wine Gecko
+      # Prevent pop-ups about Wine Mono and Wine Gecko
+      WINEDLLOVERRIDES: "$WINEDLLOVERRIDES;mscoree,mshtml="
 
+      # Make Sommelier exit when unset variable is used. (useful to find bugs in sommelier)
       # DISABLED: Workaround "bin/sommelier: line 434: ARCH: unbound variable" error
-      #SOMMELIER_STRICT: "1"                                    # Make Sommelier exit when unset variable is used. (useful to find bugs in sommelier)
+      #SOMMELIER_STRICT: "1"
       
       RUN_EXE: '${SNAP_USER_COMMON}/xnsw.exe'
     plugs:
