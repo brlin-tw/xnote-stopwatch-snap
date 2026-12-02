@@ -131,4 +131,19 @@ if ! test -e "${SNAP_USER_COMMON}/xnsw.exe"; then
     cd - >/dev/null
 fi
 
+# Strip the 64-bit-only gnome-platform bindtextdomain.so from LD_PRELOAD so
+# 32-bit Wine processes don't emit ld.so preload errors.
+if test -v LD_PRELOAD; then
+    bindtextdomain_preload="${SNAP}/gnome-platform/\$LIB/bindtextdomain.so"
+    LD_PRELOAD="${LD_PRELOAD//"${bindtextdomain_preload}"/}"
+    LD_PRELOAD="${LD_PRELOAD//::/:}"
+    LD_PRELOAD="${LD_PRELOAD#:}"
+    LD_PRELOAD="${LD_PRELOAD%:}"
+    if test -z "${LD_PRELOAD}"; then
+        unset LD_PRELOAD
+    else
+        export LD_PRELOAD
+    fi
+fi
+
 exec "${@}"
